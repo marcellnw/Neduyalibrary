@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<htmng="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibriKroya - Perpustakaan Digital UPTD SMPN 2 Kroya</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <style>
+        /* --- Global Styles & Variables --- */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        :root {
+            --primary-color: #2e7d32; /* Hijau tua */
+            --secondary-color: #4CAF50; /* Hijau sedang */
+            --accent-color: #FFC107; /* Kuning */
+            --dark-color: #212121;
+            --light-color: #f4f4f4;
+            --text-color: #333;
+            --text-light: #fff;
+            --transition-speed: 0.3s ease-in-out;
+            --dark-color-rgb: 33, 33, 33;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--light-color);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: var(--text-light);
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: background var(--transition-speed), transform var(--transition-speed);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--dark-color);
+            color: var(--text-light);
+        }
+
+        .btn-secondary:hover {
+            background: #333;
+        }
+
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-4 {
+            margin-top: 2rem;
+        }
+
+        /* --- Particles.js Container --- */
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100vh; 
+            background-color: var(--primary-color);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: 50% 50%;
+            z-index: -1;
+            opacity: 0.8;
+        }
+
+        /* --- Header & Nav --- */
+        .main-header {
+            background: rgba(var(--dark-color-rgb), 0.9);
+            color: var(--text-light);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+
+        .main-nav ul {
+            display: flex;
+        }
+
+        .main-nav ul li a {
+            color: var(--text-light);
+            padding: 10px 15px;
+            transition: color var(--transition-speed), background var(--transition-speed);
+            border-radius: 5px;
+        }
+
+        .main-nav ul li a:hover,
+        .main-nav ul li a.active {
+            color: var(--accent-color);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-login {
+            background: var(--accent-color);
+            color: var(--dark-color);
+            margin-left: 20px;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        .btn-login:hover {
+            background: #ffdb58;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            text-align: center;
+            z-index: 1;
+            overflow: hidden;
+            padding-top: 70px;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-section p {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .search-box {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            max-width: 600px;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-box input {
+            width: 70%;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-box button {
+            width: 30%;
+            padding: 12px 20px;
+            background: var(--accent-color);
+            color: var(--dark-color);
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background var(--transition-speed);
+        }
+
+        /* --- Content Sections (Katalog, Layanan) --- */
+        .info-section {
+            padding: 80px 0;
+            background: var(--light-color);
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .book-card {
+            background: var(--text-light);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        /* Hapus atau modifikasi gaya img jika menggunakan ikon */
+        .book-card img {
+            display: none; /* Menyembunyikan tag img yang tidak terpakai */
+        }
+        
+        /* Gaya untuk Placeholder Ikon */
+        .book-icon-placeholder {
+            height: 200px; /* Sesuaikan dengan tinggi gambar sebelumnya */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--light-color); /* Warna latar belakang ringan */
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(0,0,0,0.1);
+            transition: background-color 0.3s;
+        }
+
+        .book-icon-placeholder i {
+            font-size: 5rem; /* Ukuran Ikon Besar */
+            color: var(--primary-color); /* Warna Icon sesuai tema hijau */
+            transition: color 0.3s;
+        }
+
+        /* Tambahkan efek hover */
+        .book-card:hover .book-icon-placeholder {
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .book-card:hover .book-icon-placeholder i {
+            color: var(--accent-color); /* Berubah ke warna kuning saat di-hover */
+        }
+        
+        /* Gaya khusus untuk section Layanan/Kontak yang menggunakan dark background */
+        .dark-section {
+            background: var(--dark-color);
+            color: var(--text-light);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .dark-section .section-title {
+            color: var(--accent-color);
+        }
+
+
+        /* --- CTA Section (Tentang Kami) --- */
+        .cta-section {
+            background: var(--primary-color);
+            color: var(--text-light);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .cta-section .section-title {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        /* --- Footer --- */
+        .main-footer {
+            background: var(--dark-color);
+            color: var(--text-light);
+            padding: 30px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            color: var(--text-light);
+            margin: 0 10px;
+            font-size: 1.5rem;
+            transition: color var(--transition-speed);
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- Animations (Dibiarkan sama, sudah baik) --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s forwards;
+            opacity: 0;
+        }
+
+        .delay-1 { animation-delay: 0.3s; }
+        .delay-2 { animation-delay: 0.6s; }
+        .delay-3 { animation-delay: 0.9s; }
+        .delay-4 { animation-delay: 1.2s; }
+
+        .slide-up {
+            animation: slideUp 1s forwards;
+            opacity: 0;
+        }
+
+        .scale-in {
+            animation: scaleIn 0.8s forwards;
+            opacity: 0;
+        }
+
+        .animate-bounce {
+            animation: bounce 2s infinite;
+        }
+        
+        /* --- Responsive Design (Dibiarkan sama, sudah baik) --- */
+        @media (max-width: 768px) {
+            .main-nav {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                background: rgba(var(--dark-color-rgb), 0.95);
+                box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+            }
+
+            .main-nav.active {
+                display: flex;
+            }
+
+            .main-nav ul {
+                flex-direction: column;
+                width: 100%;
+                padding: 10px 0;
+            }
+
+            .main-nav ul li {
+                text-align: center;
+                margin: 10px 0;
+            }
+
+            .main-nav ul li a,
+            .btn-login {
+                display: block;
+                width: 90%;
+                margin: 5px auto;
+                padding: 12px 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-section p {
+                font-size: 1.1rem;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box input,
+            .search-box button {
+                width: 90%;
+                border-radius: 5px;
+                margin: 5px auto;
+            }
+
+            .search-box button {
+                margin-top: 10px;
+            }
+
+            .book-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .book-card {
+                margin: 0 auto;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-book-reader"></i>Libri Neduya
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#hero" class="active">Beranda</a></li>
+                    <li><a href="#katalog">Katalog</a></li>
+                    <li><a href="#layanan">Layanan</a></li> 
+                    <li><a href="#tentang">Tentang Kami</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                    <li><a href="#" class="btn-login">Masuk</a></li>
+                </ul>
+            </nav>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="hero-section">
+            <div class="container content-center">
+                <h1 class="fade-in">Welcome to Neduya Library</h1>
+                <p class="fade-in delay-1">Sistem perpustakaan online UPTD SMPN 2 Kroya untuk pendataan akurat dan akses terpadu.</p>
+                
+                <div class="search-box fade-in delay-2">
+                    <input type="text" placeholder="Cari buku, penulis, atau topik...">
+                    <button><i class="fas fa-search"></i> Cari</button>
+                </div>
+                <div class="hero-buttons fade-in delay-3">
+                    <a href="#katalog" class="btn btn-primary">Lihat Katalog</a>
+                    <a href="#" class="btn btn-secondary">Daftar Anggota</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="katalog" class="info-section">
+            <div class="container">
+                <h2 class="section-title slide-up">Koleksi Terbaru Kami</h2>
+                <div class="book-grid">
+                    <div class="book-card scale-in">
+                        <div class="book-icon-placeholder"><i class="fas fa-microscope"></i></div>
+                        <h3>Petualangan Ilmuwan Cilik</h3>
+                        <p>Penulis: Dr. Maya Putri</p>
+                        <button class="btn btn-small">Lihat Detail</button>
+                    </div>
+                    <div class="book-card scale-in delay-1">
+                        <div class="book-icon-placeholder"><i class="fas fa-landmark"></i></div>
+                        <h3>Sejarah Singkat Dunia</h3>
+                        <p>Penulis: Prof. Budi Hartono</p>
+                        <button class="btn btn-small">Lihat Detail</button>
+                    </div>
+                    <div class="book-card scale-in delay-2">
+                        <div class="book-icon-placeholder"><i class="fas fa-utensils"></i></div>
+                        <h3>Resep Kreatif untuk Anak</h3>
+                        <p>Penulis: Chef Anya</p>
+                        <button class="btn btn-small">Lihat Detail</button>
+                    </div>
+                    <div class="book-card scale-in delay-3">
+                        <div class="book-icon-placeholder"><i class="fas fa-code"></i></div>
+                        <h3>Belajar Koding Seru</h3>
+                        <p>Penulis: Kakak Programmer</p>
+                        <button class="btn btn-small">Lihat Detail</button>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <a href="#" class="btn btn-primary animate-bounce">Lihat Semua Koleksi <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+        
+        <section id="layanan" class="info-section">
+            <div class="container">
+                <h2 class="section-title slide-up" style="color: var(--dark-color);">Layanan & Prosedur Kami</h2>
+                <div class="book-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+                    
+                    <div class="book-card scale-in">
+                        <i class="fas fa-undo-alt" style="font-size: 3rem; color: var(--primary-color); margin-bottom: 15px;"></i>
+                        <h3>Prosedur Peminjaman</h3>
+                        <p>Panduan langkah demi langkah untuk meminjam dan mengembalikan koleksi. Maksimal 2 buku/7 hari.</p>
+                        <a href="#" class="btn btn-primary btn-small">Lihat Prosedur</a>
+                    </div>
+
+                    <div class="book-card scale-in delay-1">
+                        <i class="fas fa-laptop-code" style="font-size: 3rem; color: var(--primary-color); margin-bottom: 15px;"></i>
+                        <h3>Pojok E-Resource</h3>
+                        <p>Akses gratis ke koleksi digital, jurnal akademik, dan sumber belajar online interaktif.</p>
+                        <a href="#" class="btn btn-primary btn-small">Akses Sekarang</a>
+                    </div>
+                    
+                    <div class="book-card scale-in delay-2">
+                        <i class="fas fa-clock" style="font-size: 3rem; color: var(--primary-color); margin-bottom: 15px;"></i>
+                        <h3>Jam Operasional</h3>
+                        <p>Senin-Kamis: 07.00 - 15.00 WIB. Jumat: 07.00 - 11.00 WIB. Hari libur Nasional tutup.</p>
+                        <a href="#" class="btn btn-primary btn-small">Detail Tata Tertib</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tentang" class="cta-section">
+            <div class="container content-center">
+                <h2 class="section-title fade-in">Visi & Misi LibriKroya</h2>
+                <p class="fade-in delay-1">
+                    **VISI:** Menjadikan LibriKroya sebagai Pusat Sumber Belajar Digital yang Inovatif dan Inspiratif untuk mewujudkan generasi unggul yang literat, berkarakter, dan siap menghadapi tantangan global.
+                </p>
+                <p class="fade-in delay-2" style="font-size: 1.1rem; line-height: 1.6; max-width: 700px; margin: 20px auto;">
+                    Kami berkomitmen menyediakan akses koleksi digital dan fisik yang relevan, meningkatkan budaya literasi, dan mengembangkan layanan berbasis teknologi.
+                </p>
+                <a href="#" class="btn btn-secondary fade-in delay-3">Pelajari Lebih Lanjut Profil Kami</a>
+            </div>
+        </section>
+        
+        <section id="kontak" class="dark-section" style="padding: 50px 0;">
+            <div class="container content-center">
+                <h2 class="section-title fade-in" style="color: var(--accent-color);">Hubungi Kami</h2>
+                <p class="fade-in delay-1" style="font-size: 1rem; margin-bottom: 20px;">Jangan ragu untuk menghubungi kami melalui saluran resmi berikut:</p>
+                <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                    <a href="mailto:librikroya@smpn2kroya.sch.id" class="btn btn-secondary fade-in delay-2" style="background: var(--primary-color);"><i class="fas fa-envelope"></i> Email Resmi</a>
+                    <a href="tel:+62xxxxxxxxx" class="btn btn-secondary fade-in delay-3" style="background: var(--secondary-color);"><i class="fas fa-phone"></i> Telepon Sekolah</a>
+                    <a href="#" class="btn btn-secondary fade-in delay-4" style="background: #3b5998;"><i class="fab fa-facebook-f"></i> Facebook</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2023 **LibriKroya** | UPTD SMP Negeri 2 Kroya. Hak Cipta Dilindungi Undang-Undang.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a> 
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Smooth Scrolling for Navigation ---
+            document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+
+                    // Close mobile menu after clicking a link
+                    if (window.innerWidth <= 768) {
+                        const nav = document.querySelector('.main-nav');
+                        nav.classList.remove('active');
+                    }
+                });
+            });
+
+            // --- Mobile Menu Toggle ---
+            const menuToggle = document.querySelector('.menu-toggle');
+            const mainNav = document.querySelector('.main-nav');
+
+            menuToggle.addEventListener('click', function() {
+                mainNav.classList.toggle('active');
+            });
+
+            // --- Active Nav Link on Scroll ---
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav ul li a');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    // Offset 100px untuk mengkompensasi fixed header
+                    if (pageYOffset >= sectionTop - 100) { 
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    // Tambahkan pengecualian untuk btn-login agar tidak ikut ter-highlight
+                    if (link.getAttribute('href').includes(current) && !link.classList.contains('btn-login')) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            // --- Particles.js Initialization (Config yang sudah ada) ---
+            particlesJS('particles-js', {
+                "particles": {
+                    "number": {
+                        "value": 80,
+                        "density": {
+                            "enable": true,
+                            "value_area": 800
+                        }
+                    },
+                    "color": {
+                        "value": "#ffffff"
+                    },
+                    "shape": {
+                        "type": "circle",
+                        "stroke": {
+                            "width": 0,
+                            "color": "#000000"
+                        },
+                        "polygon": {
+                            "nb_sides": 5
+                        }
+                    },
+                    "opacity": {
+                        "value": 0.5,
+                        "random": false,
+                        "anim": {
+                            "enable": false,
+                            "speed": 1,
+                            "opacity_min": 0.1,
+                            "sync": false
+                        }
+                    },
+                    "size": {
+                        "value": 3,
+                        "random": true,
+                        "anim": {
+                            "enable": false,
+                            "speed": 40,
+                            "size_min": 0.1,
+                            "sync": false
+                        }
+                    },
+                    "line_linked": {
+                        "enable": true,
+                        "distance": 150,
+                        "color": "#ffffff",
+                        "opacity": 0.4,
+                        "width": 1
+                    },
+                    "move": {
+                        "enable": true,
+                        "speed": 6,
+                        "direction": "none",
+                        "random": false,
+                        "straight": false,
+                        "out_mode": "out",
+                        "bounce": false,
+                        "attract": {
+                            "enable": false,
+                            "rotateX": 600,
+                            "rotateY": 1200
+                        }
+                    }
+                },
+                "interactivity": {
+                    "detect_on": "canvas",
+                    "events": {
+                        "onhover": {
+                            "enable": true,
+                            "mode": "grab"
+                        },
+                        "onclick": {
+                            "enable": true,
+                            "mode": "push"
+                        },
+                        "resize": true
+                    },
+                    "modes": {
+                        "grab": {
+                            "distance": 140,
+                            "line_linked": {
+                                "opacity": 1
+                            }
+                        },
+                        "push": {
+                            "particles_nb": 4
+                        }
+                    }
+                },
+                "retina_detect": true
+            });
+
+            // --- Animate elements on scroll (Intersection Observer) ---
+            const observerOptions = {
+                root: null,
+                rootMargin: "0px",
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                        // Hanya aktifkan animasi sekali:
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, observerOptions);
+
+            // Amati semua elemen dengan kelas animasi
+            document.querySelectorAll('.fade-in, .slide-up, .scale-in').forEach(el => {
+                el.style.animationPlayState = 'paused';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
